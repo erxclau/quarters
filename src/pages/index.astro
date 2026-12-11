@@ -231,7 +231,7 @@ const quarters: Array<Quarter> = [
     program: "50 State Quarters",
     year: 2004,
     collected: true,
-    collectedDate: new TemporalDate(2026, 11, 28)
+    collectedDate: new TemporalDate(2026, 11, 28),
   },
   {
     name: "Iowa",
@@ -502,6 +502,8 @@ const quarters: Array<Quarter> = [
     image: "chickasaw-2011.jpg",
     program: "America the Beautiful Quarters",
     year: 2011,
+    collected: true,
+    collectedDate: new TemporalDate(2026, 12, 10),
   },
   {
     name: "El Yunque",
@@ -713,6 +715,8 @@ const quarters: Array<Quarter> = [
     image: "george-rogers-clark-2017.jpg",
     program: "America the Beautiful Quarters",
     year: 2017,
+    collected: true,
+    collectedDate: new TemporalDate(2026, 12, 10),
   },
   {
     name: "Pictured Rocks",
@@ -1046,70 +1050,68 @@ const collectedQuarters = quarters.filter((d) => d.collected);
         <h1>Quarters</h1>
         <div>
           <p>
-            <a href="https://erxclau.me">My</a> collection of circulating quarters.
+            <a href="https://erxclau.me">My</a> collection of circulating
+            quarters.
           </p>
           <p>Images and data from the United States Mint and Wikipedia.</p>
           <p style="margin-top: 0.5rem">
-            Collected {collectedQuarters.length} of {quarters.length} quarters ({
-              Math.round((collectedQuarters.length / quarters.length) * 100)
-            }%).
+            Collected {collectedQuarters.length} of {quarters.length} quarters (
+            {Math.round((collectedQuarters.length / quarters.length) * 100)}%).
           </p>
         </div>
       </hgroup>
-      {
-        groupedQuarters.map(([groupName, groupQuarters]) => {
-          if (Number.isInteger(groupName)) {
-            return (
-              <section>
-                <header>
-                  <h2>{quarters[+groupName].name}</h2>
-                </header>
-                <ul class="flex flex-wrap gap-1">
-                  {groupQuarters.map(([_yearGroup, yearQuarters]) => {
-                    return yearQuarters.map((quarter) => {
+      {groupedQuarters.map(([groupName, groupQuarters]) => {
+        if (Number.isInteger(groupName)) {
+          return (
+            <section>
+              <header>
+                <h2>{quarters[+groupName].name}</h2>
+              </header>
+              <ul class="flex flex-wrap gap-1">
+                {groupQuarters.map(([_yearGroup, yearQuarters]) => {
+                  return yearQuarters.map((quarter) => {
+                    return (
+                      <Quarter
+                        quarter={quarter}
+                        image={images[`/src/assets/${quarter.image}`]()}
+                      />
+                    );
+                  });
+                })}
+              </ul>
+            </section>
+          );
+        }
+
+        return (
+          <section>
+            <header>
+              <h2>{groupName}</h2>
+              <ProgramCollected
+                quarters={groupQuarters.flatMap(
+                  ([_yearGroup, yearQuarters]) => yearQuarters,
+                )}
+              />
+            </header>
+            <div class="flex flex-col gap-2">
+              {groupQuarters.map(([_yearGroup, yearQuarters]) => {
+                return (
+                  <ul class="flex flex-wrap gap-1">
+                    {yearQuarters.map((quarter) => {
                       return (
                         <Quarter
                           quarter={quarter}
                           image={images[`/src/assets/${quarter.image}`]()}
                         />
                       );
-                    });
-                  })}
-                </ul>
-              </section>
-            );
-          }
-
-          return (
-            <section>
-              <header>
-                <h2>{groupName}</h2>
-                <ProgramCollected
-                  quarters={groupQuarters.flatMap(
-                    ([_yearGroup, yearQuarters]) => yearQuarters,
-                  )}
-                />
-              </header>
-              <div class="flex flex-col gap-2">
-                {groupQuarters.map(([_yearGroup, yearQuarters]) => {
-                  return (
-                    <ul class="flex flex-wrap gap-1">
-                      {yearQuarters.map((quarter) => {
-                        return (
-                          <Quarter
-                            quarter={quarter}
-                            image={images[`/src/assets/${quarter.image}`]()}
-                          />
-                        );
-                      })}
-                    </ul>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })
-      }
+                    })}
+                  </ul>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
     </main>
   </body>
 </html>
